@@ -1,0 +1,12 @@
+{
+  "acceptance_criterion": {
+    "id": "d8e8dbeb-3b14-4364-87cd-e75557bb7e9a",
+    "title": "Runs are exported as NDJSON",
+    "position": 1,
+    "created_at": "2026-11-29T18:21:16.082211+00:00",
+    "archived_at": null,
+    "description": null,
+    "user_story_id": "fccff263-eae0-469e-829a-288ca8804c77",
+    "archive_batch_id": null
+  }
+}
