@@ -391,6 +391,7 @@ evidence:
       tool: playwright
       envs: [local, staging]
       min_depth: standard
+      cmd: 'TEST_ENV={env} PLAYWRIGHT_JUNIT_OUTPUT_NAME={out}/junit.xml bun run test --reporter=junit {changed}'
       paths: ['tests/**', 'api/**', 'playwright.config.ts']
     - id: evidence-page-screens
       kind: screenshots
