@@ -1,156 +1,110 @@
-/**
- * KATA Architecture - Shared Allure Utilities
- *
- * Provides common Allure attachment helpers used across the framework.
- * Centralizes Allure functionality to avoid duplication (DRY principle).
- *
- * Used by:
- * - ApiBase (Layer 2) for API request/response attachments
- * - Interception utilities for captured request/response attachments
- * - Any component needing to attach data to Allure reports
- */
-
 import * as allure from 'allure-js-commons';
 import { ContentType } from 'allure-js-commons';
 
-// ============================================
-// Types
-// ============================================
+const MASKED = '***';
+const SECRET_KEY = /accept[_-]?url|invite[_-]?url|magic[_-]?link|passw|passcode|passphrase|pwd|secret|token|authorization|cookie|api[_-]?key|access[_-]?key|private[_-]?key|session[_-]?id|signature/i;
+const SECRET_KEY_WORDS = new Set(['pass', 'pw', 'auth', 'bearer', 'otp', 'pin', 'cvv', 'sid', 'jwt']);
+const IDENTITY_KEYS = new Set(['email', 'mail', 'useremail', 'emailaddress', 'user', 'username', 'userid', 'login']);
+const SECRET_SHAPES = [
+  /eyJ[\w-]{5,}\.[\w-]{2,}\.[\w-]*/g,
+  /(?<![A-Za-z0-9])(?:(?:sk|rk)[-_][\w-]{16,}|sbp_\w{16,}|gh[opsru]_[A-Za-z0-9]{16,}|github_pat_\w{16,}|glpat-[\w-]{16,}|xox[abeoprs]-[A-Za-z0-9-]{8,}|npm_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|ATATT3[\w=-]{16,}|whsec_[A-Za-z0-9]{16,})/g,
+  /\b(?:Bearer|Basic)\s+[\w.~+/=-]{8,}/g,
+  /(?<=:\/\/)[^/\s:@"]+:[^/\s@"]+(?=@)/g,
+  /\bbk_pat_[A-Za-z0-9]{20,}/g,
+];
+const SECRET_HEADER = /((?:authorization|set-cookie|cookie)["']?[ \t]*:[ \t]*)[^ \t\r\n][^\r\n]*/gi;
+const SECRET_ASSIGNMENT = /((?:passw(?:or)?d|pwd|secret|token|api[_-]?key|signature|session[_-]?id)[\w-]{0,20}["']?[ \t]*[:=][ \t]*["']?)[^\s&"',;<>]+/gi;
+
+function isSecretKeyName(key: string): boolean {
+  const words = key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/);
+  return SECRET_KEY.test(key) || words.some(word => SECRET_KEY_WORDS.has(word));
+}
+
+function isOpaqueToken(value: string): boolean {
+  return /^[a-f0-9]{32,}$/i.test(value)
+    || (/^[\w+/=-]{20,}$/.test(value) && /[a-z]/.test(value) && /[A-Z]/.test(value) && /\d/.test(value));
+}
+
+function maskText(text: string): string {
+  if (isOpaqueToken(text)) {
+    return MASKED;
+  }
+  return SECRET_SHAPES.reduce((out, shape) => out.replace(shape, MASKED), text)
+    .replace(SECRET_HEADER, `$1${MASKED}`)
+    .replace(SECRET_ASSIGNMENT, `$1${MASKED}`);
+}
+
+// `credential` is true inside a credential object, where only identity fields stay readable.
+function maskData(value: unknown, key: string, credential: boolean): unknown {
+  if (isSecretKeyName(key)) {
+    return MASKED;
+  }
+  const guarded = credential || /credential/i.test(key);
+  const hidden = guarded && !IDENTITY_KEYS.has(key.replace(/[^a-z0-9]/gi, '').toLowerCase());
+  if (typeof value === 'string') {
+    return hidden ? MASKED : maskText(value);
+  }
+  if (typeof value === 'number') {
+    return hidden ? MASKED : value;
+  }
+  if (Array.isArray(value)) {
+    return value.map(item => maskData(item, key, guarded));
+  }
+  if (typeof value !== 'object' || value === null) {
+    return value;
+  }
+  const record = value as Record<string, unknown>;
+  const secretValue = 'domain' in record || (typeof record.name === 'string' && isSecretKeyName(record.name));
+  return Object.fromEntries(Object.entries(record).map(([k, v]) => [k, secretValue && k === 'value' ? MASKED : maskData(v, k, guarded)]));
+}
+
+function maskedContent(data: unknown): string {
+  if (typeof data !== 'string') {
+    return JSON.stringify(maskData(JSON.parse(JSON.stringify(data)), '', false), null, 2);
+  }
+  try {
+    const parsed: unknown = JSON.parse(data);
+    if (typeof parsed === 'object' && parsed !== null) {
+      return JSON.stringify(maskData(parsed, '', false), null, 2);
+    }
+  }
+  catch {
+    // A body that is not JSON is masked as text
+  }
+  return maskText(data);
+}
 
 export interface AllureFilenameArgs {
-  /** URL or endpoint path (query params will be stripped) */
   url: string
-  /** Suffix to append (e.g., 'GET_response', 'POST_request') */
   suffix: string
 }
 
 export interface AttachJsonArgs {
-  /** Display name for the attachment in Allure report */
   name: string
-  /** JSON-serializable data to attach */
   data: unknown
-  /** Content type (defaults to JSON) */
   contentType?: ContentType
 }
 
 export interface AttachRequestResponseArgs {
-  /** URL or endpoint for filename generation */
   url: string
-  /** HTTP method (GET, POST, etc.) */
   method: string
-  /** Response body to attach (optional) */
   responseBody?: unknown
-  /** Request payload to attach (optional) */
   requestBody?: unknown
 }
 
-// ============================================
-// Filename Generation
-// ============================================
-
-/**
- * Generate a clean filename for Allure attachments from URL/endpoint.
- *
- * Handles both full URLs and endpoint paths:
- * - Full URL: "https://api.example.com/auth/login?foo=bar" → "auth_login_POST_response"
- * - Endpoint: "/api/users/123" → "_api_users_123_GET_response"
- *
- * @example
- * const filename = generateAllureFilename({
- *   url: 'https://api.example.com/auth/login',
- *   suffix: 'POST_response'
- * });
- * // Returns: "auth_login_POST_response"
- */
 export function generateAllureFilename(args: AllureFilenameArgs): string {
   const { url, suffix } = args;
 
-  // Remove query params and protocol
   const cleanUrl = url.split('?')[0].replace(/^https?:\/\/[^/]+/, '');
 
-  // Take last 2 path segments for meaningful name
-  const segments = cleanUrl.split('/').filter(Boolean).slice(-2);
+  const segments = cleanUrl.split('/').filter(Boolean).slice(-2).map(s => (maskText(s) === s ? s : 'masked'));
   const pathPart = segments.length > 0 ? segments.join('_') : 'root';
 
-  // Clean non-alphanumeric chars and limit length
   const cleanPath = pathPart.replace(/[^a-z0-9]/gi, '_').slice(0, 50);
 
   return `${cleanPath}_${suffix}`;
 }
 
-// ============================================
-// Secret Redaction
-// ============================================
-
-/**
- * Keys whose values never reach an attachment. Compared normalized: lowercase,
- * separators dropped, so `apiKey`, `api_key` and `api-key` all read `apikey`.
- */
-const SECRET_KEYS = new Set([
-  'password',
-  'passwd',
-  'pwd',
-  'secret',
-  'authorization',
-  'cookie',
-  'setcookie',
-  'apikey',
-  'accepturl',
-  'inviteurl',
-  'magiclink',
-]);
-
-/** Secret-shaped string values, whatever their key: a Bunkai PAT or a JWT. */
-const SECRET_VALUE = /^(?:bk_pat_|eyJ[\w-]+\.eyJ)/;
-
-function isSecretKey(key: string): boolean {
-  const normalized = key.toLowerCase().replace(/[^a-z0-9]/g, '');
-  return SECRET_KEYS.has(normalized)
-    || normalized.endsWith('token') // token, access_token, refreshToken, any *_token / *Token
-    || normalized.includes('password')
-    || normalized.includes('secret');
-}
-
-/**
- * Return a deep copy of `data` with every secret value replaced by `"***"`:
- * any secret-named key (case- and separator-insensitive: password-like,
- * secret-like, authorization, cookie, set-cookie, api key, accept_url, invite
- * URL, magic link, anything ending in token) and any string that looks like a
- * PAT or a JWT. The input is never mutated, so the body handed back to callers
- * keeps its real values.
- */
-export function redactSecrets(data: unknown): unknown {
-  if (typeof data === 'string') {
-    return SECRET_VALUE.test(data) ? '***' : data;
-  }
-  if (Array.isArray(data)) {
-    return data.map(item => redactSecrets(item));
-  }
-  if (data !== null && typeof data === 'object') {
-    return Object.fromEntries(
-      Object.entries(data as Record<string, unknown>).map(([key, value]) =>
-        [key, isSecretKey(key) ? '***' : redactSecrets(value)],
-      ),
-    );
-  }
-  return data;
-}
-
-// ============================================
-// Attachment Functions
-// ============================================
-
-/**
- * Attach JSON data to Allure report with error handling.
- *
- * Silently fails if Allure is not available (e.g., in setup projects).
- *
- * @example
- * await attachJsonToAllure({
- *   name: 'API Response',
- *   data: { id: 1, name: 'Test' }
- * });
- */
 export async function attachJsonToAllure(args: AttachJsonArgs): Promise<void> {
   const { name, data, contentType = ContentType.JSON } = args;
 
@@ -159,45 +113,23 @@ export async function attachJsonToAllure(args: AttachJsonArgs): Promise<void> {
       return;
     }
 
-    // Check if data is an object with content
     if (typeof data === 'object' && Object.keys(data).length === 0) {
       return;
     }
 
-    const content = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-    await allure.attachment(name, content, contentType);
+    await allure.attachment(name, maskedContent(data), contentType);
   }
   catch {
     // Allure might not be available in all contexts
   }
 }
 
-/**
- * Attach HTTP request and response bodies to Allure report.
- *
- * Generates appropriate filenames and attaches both request and response
- * if they contain data.
- *
- * @example
- * await attachRequestResponseToAllure({
- *   url: '/api/auth/login',
- *   method: 'POST',
- *   requestBody: { email: 'test@example.com', password: '***' },
- *   responseBody: { access_token: '...' }
- * });
- */
 export async function attachRequestResponseToAllure(
   args: AttachRequestResponseArgs,
 ): Promise<void> {
-  const { url, method } = args;
+  const { url, method, responseBody, requestBody } = args;
 
   try {
-    // Every request/response attachment is redacted here, so no caller can leak a secret.
-    // Inside the try: a redaction error skips the attachment, never the test (and never attaches raw).
-    const responseBody = redactSecrets(args.responseBody);
-    const requestBody = redactSecrets(args.requestBody);
-
-    // Attach response body if exists
     if (responseBody !== undefined && responseBody !== null) {
       const isNonEmpty = typeof responseBody !== 'object' || Object.keys(responseBody).length > 0;
       if (isNonEmpty) {
@@ -206,7 +138,6 @@ export async function attachRequestResponseToAllure(
       }
     }
 
-    // Attach request body if exists
     if (requestBody !== undefined && requestBody !== null) {
       const isNonEmpty = typeof requestBody !== 'object' || Object.keys(requestBody).length > 0;
       if (isNonEmpty) {

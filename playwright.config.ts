@@ -107,7 +107,7 @@ export default defineConfig({
 
   use: {
     baseURL,
-    trace: env.isCI ? 'retain-on-failure' : 'on-first-retry',
+    trace: 'retain-on-failure',
     screenshot: config.reporting.screenshotOnFailure ? 'only-on-failure' : 'off',
     video: env.isCI && config.reporting.videoOnFailure ? 'retain-on-failure' : 'off',
     headless: env.isCI || config.browser.headless,
@@ -134,17 +134,21 @@ export default defineConfig({
     // ============================================
     // Auth Setup Projects - Run after global-setup
     // ============================================
+    // `trace: 'off'` wherever a credential is typed: a trace holds it, and the published report
+    // carries the trace. A spec that types one declares `test.use({ trace: 'off' })` itself.
     {
       name: 'ui-setup',
       testMatch: /ui-auth\.setup\.ts/,
       testDir: './tests/setup',
       dependencies: ['global-setup'],
+      use: { trace: 'off' },
     },
     {
       name: 'api-setup',
       testMatch: /api-auth\.setup\.ts/,
       testDir: './tests/setup',
       dependencies: ['global-setup'],
+      use: { trace: 'off' },
     },
     // Non-Owner role sessions (.auth/role-<role>.json); needs the role accounts in .env.
     // Only when the role projects are requested (see includeRoleProjects above).

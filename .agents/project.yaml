@@ -75,6 +75,8 @@ testing:
 harnesses: null # e.g. [claude]
 
 qa:
+  deferral:
+    label: not-fully-tested
   formal_blocked_gate: true # When true and the substrate exposes a `blocked` story status, FAILED stories dispatch `defect_reported` (in_test -> blocked). When false (or no `blocked` slug), the skill leaves the story in `in_test` with the linked bug — non-strict fallback. See sprint-testing/references/sprint-orchestration.md Briefing 4 Step 5.
   # Jira LABEL that marks an Epic as a QA-artifact bucket rather than a product Epic.
   # `sync-jira-issues` keeps labelled Epics out of `.context/PBI/epics/` (which is the product
@@ -219,6 +221,7 @@ git_strategy:
     hotfix_policy: n/a # branch-off-prod-backmerge | via-integration | none | n/a
   policy: # how strictly protected branches are guarded (set by Strategy Setup Q4; defaults are safe)
     direct_push_to_protected: allowed # forbidden | confirm | allowed (solo-main = allowed)
+    merge_mode: null
     admin_bypass: true # standing intent: the sole maintainer holds admin credentials on this repo, so a push-blocking ruleset (if one ever applies again) would auto-bypass with no flag needed. No ruleset currently applies (verified 2026-08-23) — this stays true as forward-looking policy, not a claim that a bypass is happening right now.
     require_pr_reviews: 1 # Historical fact: ruleset 16809536 required 1 approval when last observed (2026-08-18). That ruleset no longer applies as of the 2026-08-23 policy verify (see description above) — kept as the number to expect if a PR-requiring ruleset reappears.
     # Host divergences that are ACCEPTED, not drift — empty while `bun run git:policy verify`
@@ -339,6 +342,141 @@ updater:
   # Not a list of strings = ignored with a warning (fails toward MORE hooks). Read directly
   # by the updater (`readDeclinedHooks` in cli/lib/updater-settings.ts), skipped by vars:check.
   declined_hooks: [] # e.g. ['node "$CLAUDE_PROJECT_DIR/.agents/hooks/doc-contracts.mjs"']
+
+evidence:
+  include: []
+  static:
+    - { id: format, cmd: bun run format:check, where: [pre-push, ci] }
+    - { id: lint, cmd: bun run lint:check, where: [pre-push, ci] }
+    - { id: types, cmd: bun run types:check, where: [pre-push, ci] }
+    - { id: unit, cmd: bun test, where: [pre-push, ci] }
+    - { id: repo-gates, cmd: bun run repo:check, where: [ci] }
+  agentic:
+    - id: board-screens
+      kind: screenshots
+      tool: playwright-cli
+      envs: [local]
+      min_depth: light
+      paths: ['cli/sprint-board/app/**']
+    - id: gate-tests
+      kind: test-run
+      tool: bun
+      envs: [local]
+      min_depth: standard
+      paths:
+        [
+          '.github/workflows/**',
+          '.husky/**',
+          'scripts/edd.ts',
+          'scripts/lib/edd/**',
+          'scripts/git-policy.ts',
+          '.agents/edd/**',
+          'CODEOWNERS',
+          '.agents/skills/*/evidence.yaml',
+          '**/eslint.config*',
+          'kata-eslint-plugin.js',
+          '**/tsconfig*.json',
+          '**/.prettierrc*',
+          '**/prettier.config.*',
+          '**/.prettierignore',
+          '**/.editorconfig',
+          '**/bunfig.toml',
+          '**/.oxlintrc*.json',
+          '.agents/project.yaml',
+          '**/package.json',
+          '**/package.yaml',
+        ]
+    - id: changed-specs
+      kind: test-run
+      tool: playwright
+      envs: [local, staging]
+      min_depth: standard
+      paths: ['tests/**', 'api/**', 'playwright.config.ts']
+    - id: evidence-page-screens
+      kind: screenshots
+      tool: playwright-cli
+      envs: [local]
+      min_depth: light
+      paths: ['cli/evidence-page/**']
+  depth:
+    default: none
+    rules:
+      - {
+          paths:
+            [
+              '.github/workflows/**',
+              '.husky/**',
+              'scripts/edd.ts',
+              'scripts/lib/edd/**',
+              'scripts/git-policy.ts',
+              '.agents/edd/**',
+              'CODEOWNERS',
+              '.agents/skills/*/evidence.yaml',
+              '**/eslint.config*',
+              'kata-eslint-plugin.js',
+              '**/tsconfig*.json',
+              '**/.prettierrc*',
+              '**/prettier.config.*',
+              '**/.prettierignore',
+              '**/.editorconfig',
+              '**/bunfig.toml',
+              '**/.oxlintrc*.json',
+            ],
+          depth: standard,
+        }
+      - { paths: ['**/*.md', 'docs/**', '.agents/instructions/**'], depth: none }
+      - { paths: ['.agents/skills/**'], depth: none }
+      - { paths: ['cli/sprint-board/app/**', 'cli/evidence-page/**'], depth: light }
+      - { paths: ['tests/**', 'api/**'], depth: standard }
+      - { paths: ['tests/components/**', 'tests/fixtures/**', 'playwright.config.ts'], depth: deep }
+  human:
+    paths:
+      - '.github/workflows/**'
+      - '.husky/**'
+      - 'scripts/edd.ts'
+      - 'scripts/lib/edd/**'
+      - 'scripts/git-policy.ts'
+      - '.agents/edd/**'
+      - 'CODEOWNERS'
+      - '.agents/skills/*/evidence.yaml'
+      - '**/eslint.config*'
+      - 'kata-eslint-plugin.js'
+      - '**/tsconfig*.json'
+      - '**/.prettierrc*'
+      - '**/prettier.config.*'
+      - '**/.prettierignore'
+      - '**/.editorconfig'
+      - '**/bunfig.toml'
+      - '**/.oxlintrc*.json'
+    keys:
+      [
+        evidence,
+        git_strategy.strategy,
+        git_strategy.branches,
+        git_strategy.protected,
+        git_strategy.policy,
+      ]
+  review:
+    bot: null
+    max_rounds: 2
+  record:
+    artifact_retention_days: 30
+
+notify:
+  provider: none
+
+checks:
+  mcp_parity:
+    mode: strict
+    relay: {}
+    unrelayed: {}
+  hooks:
+    scope: full
+  vars_check:
+    skip_paths: []
+  docs_check:
+    include: []
+    exclude: []
 
 # NEW in 1.0.0 — added by `bun run up`, unset. See .agents/README.md.
 # Where SECRET values come from. `local` (the default) = .env / .env.local.

@@ -556,14 +556,13 @@ export const GENERIC_RULES: Readonly<Record<string, GenericRule>> = {
   // repo's, and they are the only place in this module where that happens.
   //
   // `git_strategy.meta.strategy_source` is `inherited` in the schema: nobody
-  // has chosen anything yet. Critical Rule #5 says an absent or unset
-  // `git_strategy` behaves as `confirm` — ask before every push to a protected
-  // branch — precisely because nobody chose. A template that hands a brand-new
-  // project `direct_push_to_protected: allowed` alongside `inherited` would
-  // contradict that: the AI would push to `main` without asking, under an
-  // authorization the maintainer granted to HIS OWN repo and nobody granted to
-  // this one. `confirm` costs one prompt and is reversible; `allowed` is the
-  // default nobody notices until it has already pushed.
+  // has chosen anything yet. A template that hands a brand-new project
+  // `direct_push_to_protected: allowed` would let the AI push to `main` with
+  // no gate, under an authorization the maintainer granted to HIS OWN repo and
+  // nobody granted to this one. The template ships `evidence`, the value
+  // Critical Rule #5 reads for an unset key: the AI pushes without asking only
+  // when the pre-push evidence gate passes, so nothing lands unchecked and no
+  // person has to authorize a push.
   //
   // `admin_bypass: true` is a FACT about this repo's credential, not a policy:
   // the push credential is an org admin and sits on the ruleset's bypass list,
@@ -573,8 +572,12 @@ export const GENERIC_RULES: Readonly<Record<string, GenericRule>> = {
   //
   // Strategy Setup raises both to the project's real answer when it runs.
   'git_strategy.policy.direct_push_to_protected': {
-    value: 'confirm',
-    why: 'this repo grants itself standing push authorization; a fresh project has authorized nothing',
+    value: 'evidence',
+    why: 'this repo grants itself standing push authorization with no gate; a fresh project pushes only when the evidence gate passes',
+  },
+  'git_strategy.policy.merge_mode': {
+    value: 'null',
+    why: 'a fresh project has chosen no merge mode; git:policy reads null as auto and only warns until it is declared',
   },
   'git_strategy.policy.admin_bypass': {
     value: 'false',
@@ -756,6 +759,8 @@ export const FILLED_ELSEWHERE: Readonly<Record<string, string>> = {
   'git_strategy.branches.ephemeral_pattern': 'the git-flow-master Strategy Setup questionnaire',
   'git_strategy.meta.created': 'stamped by the git-flow-master Strategy Setup questionnaire',
   'git_strategy.meta.policy_verified': 'stamped by `bun run git:policy verify --stamp`',
+  'evidence.review.bot': 'by hand when the project adopts a review bot; null = none',
+  'git_strategy.policy.merge_mode': 'the git-flow-master Strategy Setup questionnaire; null reads as auto',
   'testing.browser.pair_mode': 'asked once, the first time an agentic browser session starts (agentic-qa-core/references/browser-sessions.md, Agentic Pair Testing)',
   'secrets.onepassword.vault': 'the secret-manager choice of `bun setup` (cli/lib/secret-providers.ts; null while secrets.provider is local)',
   'secrets.onepassword.account': 'the secret-manager choice of `bun setup` (optional: null = the 1Password CLI default account)',
@@ -1282,6 +1287,30 @@ export interface InsertionPlan {
   error: string | null
 }
 
+interface PlannedBlock { block: string, topLevel: boolean }
+
+/**
+ * The text spliced in between `before` and `after`. A top-level block is
+ * separated from its neighbours by exactly one blank line, the way every
+ * hand-formatted section of the file reads: none is added where one already
+ * is (CRLF counts), and a file without a final newline gets that newline
+ * first. Nested blocks never get one, and go first so a top-level block placed
+ * at the same offset cannot adopt them.
+ */
+function joinAtOffset(before: string, after: string, blocks: readonly PlannedBlock[]): string {
+  const ordered = [...blocks.filter(b => !b.topLevel), ...blocks.filter(b => b.topLevel)];
+  const endsBlank = (t: string): boolean => t.replace(/\r/g, '').endsWith('\n\n');
+  let text = before.length > 0 && !before.endsWith('\n') ? '\n' : '';
+  let seen = before + text;
+  for (const { block, topLevel } of ordered) {
+    const gap = topLevel && /\S/.test(seen) && !endsBlank(seen) ? '\n' : '';
+    text += gap + block;
+    seen += gap + block;
+  }
+  if (ordered.at(-1)?.topLevel === true && /\S/.test(after) && !/^\r?\n/.test(after)) { text += '\n'; }
+  return text;
+}
+
 /**
  * Where a new key goes, and the text that goes there.
  *
@@ -1313,7 +1342,7 @@ export function planInsertions(
   const edits: SpliceEdit[] = [];
   const inserted: string[] = [];
   const skipped: Array<{ path: string, reason: string }> = [];
-  const anchors = new Map<number, string[]>();
+  const anchors = new Map<number, PlannedBlock[]>();
 
   // The diff reports LEAVES. A leaf whose parent container is missing too
   // (`testing.browser.pair_mode` in a project that has `testing:` but no
@@ -1365,24 +1394,21 @@ export function planInsertions(
       }
     }
 
-    // A top-level block is separated from its neighbour by a blank line in
-    // every hand-formatted section of this file. Insert one when the anchor
-    // does not already end in one, or the sections stop reading as sections.
-    if (!target.includes('.') && offset > 1 && !projectText.slice(0, offset).endsWith('\n\n')) {
-      block = `\n${block}`;
-    }
+    if (!block.endsWith('\n')) { block = `${block}\n`; }
+    // A top-level block whose anchor is followed only by blank lines goes
+    // after them: at the true end, the file keeps one blank line and none trails.
+    if (!target.includes('.') && !/\S/.test(projectText.slice(offset))) { offset = projectText.length; }
 
     // Several keys anchored to the same spot keep the schema's order, and one
     // splice carries them all: two edits at the same offset would overlap.
     const bucket = anchors.get(offset) ?? [];
-    bucket.push(offset === projectText.length && !projectText.endsWith('\n') ? `\n${block}` : block);
+    bucket.push({ block, topLevel: !target.includes('.') });
     anchors.set(offset, bucket);
     inserted.push(target);
   }
 
   for (const [offset, blocks] of anchors) {
-    const isAppend = offset === projectText.length;
-    edits.push({ range: [offset, offset], text: isAppend ? `\n${blocks.join('')}` : blocks.join('') });
+    edits.push({ range: [offset, offset], text: joinAtOffset(projectText.slice(0, offset), projectText.slice(offset), blocks) });
   }
 
   return { edits, inserted, skipped, error: null };
@@ -1422,6 +1448,8 @@ export function applyInsertions(projectText: string, plan: InsertionPlan): { tex
       return { text: projectText, error: `the insertion changed the existing value at \`${path}\`` };
     }
   }
+  const misplaced = plan.inserted.find(p => !after.entries.has(p));
+  if (misplaced) { return { text: projectText, error: `the inserted key \`${misplaced}\` did not land at its path` }; }
   return { text: next, error: null };
 }
 

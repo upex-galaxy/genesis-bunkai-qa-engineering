@@ -194,6 +194,7 @@ const ENV_SCHEMA_FILES = ['.env.schema', '.env.core.schema'];
 const CODEX_FRAMEWORK_FILES = ['hooks.json'];
 const PI_ADAPTER_FILES = ['agentic-qa.js'];
 const PI_CONFIG_FILES = ['mcp.json'];
+export const EDD_WORKFLOW_FILES = ['evidence.yml', 'evidence-push.yml'];
 const CLAUDE_ROOT_CONFIG_FILES = ['settings.json'];
 // The framework helpers under `tests/utils/`: pure logic every project runs as
 // is (outcome classes, the known-defect marker, the Xray JSON body) plus their
@@ -277,7 +278,7 @@ export const RETIRED_COMMAND_WRAPPERS: DeprecatedFile[] = [
 // also removes the folders it empties, because a skill folder with no SKILL.md
 // fails skills:check.
 const RENAMED_SKILL_REASON = 'skill renamed to test-framework-adaptation (same workflow, new name)';
-const MOVED_ORCHESTRATION_REASON = 'skill renamed to the user-level agent-orchestration (bun setup installs it); orca-orchestration keeps only its SKILL.md stub, and the repo parts live in agentic-qa-core/references/fleet-*.md';
+const RETIRED_ORCHESTRATION_REASON = 'skill renamed to the user-level agent-orchestration (bun setup installs it); orca-orchestration keeps only its SKILL.md stub, and the repo parts live in agentic-qa-core/references/fleet-*.md';
 const RETIRED_SYNC_REASON = 'skill retired: bun run docs:check gates the skill router and quoted scripts; framework-development and test-framework-adaptation close the docs';
 export const RETIRED_SKILL_FILES: DeprecatedFile[] = [
   ...[
@@ -288,35 +289,37 @@ export const RETIRED_SKILL_FILES: DeprecatedFile[] = [
     '.agents/skills/sync-ai-context/SKILL.md',
     '.agents/skills/sync-ai-context/references/sync.md',
   ].map(path => ({ path, component: 'skills', reason: RETIRED_SYNC_REASON, deprecatedSince: '8.5' })),
-  ...[
-    'evals/evals.json',
-    'references/automations.md',
-    'references/brief-template.md',
-    'references/channel-discipline.md',
-    'references/claims-protocol.md',
-    'references/coordinator-playbook.md',
-    'references/gotchas.md',
-    'references/html-surfaces.md',
-    'references/launch-seam.md',
-    'references/orca-machine-setup.md',
-    'references/provisioning.md',
-    'references/session-identity.md',
-    'references/standby-report-contract.md',
-    'references/topologies.md',
-    'references/worker-contract.md',
-    'templates/COMMON.md',
-    'templates/launch.txt',
-    'templates/roster.md',
-    'templates/run.md',
-    'templates/W-brief.md',
-  ].map(rel => ({ path: `.agents/skills/orca-orchestration/${rel}`, component: 'skills', reason: MOVED_ORCHESTRATION_REASON, deprecatedSince: '2026-11-18', backup: true })),
 ];
+
+// Backed up first: `cleanupDeprecated` deletes a retired file even when the project edited it.
+export const RETIRED_ORCHESTRATION_FILES: DeprecatedFile[] = [
+  'evals/evals.json',
+  'references/automations.md',
+  'references/brief-template.md',
+  'references/channel-discipline.md',
+  'references/claims-protocol.md',
+  'references/coordinator-playbook.md',
+  'references/gotchas.md',
+  'references/html-surfaces.md',
+  'references/launch-seam.md',
+  'references/orca-machine-setup.md',
+  'references/provisioning.md',
+  'references/session-identity.md',
+  'references/standby-report-contract.md',
+  'references/topologies.md',
+  'references/worker-contract.md',
+  'templates/COMMON.md',
+  'templates/launch.txt',
+  'templates/roster.md',
+  'templates/run.md',
+  'templates/W-brief.md',
+].map(rel => ({ path: `.agents/skills/orca-orchestration/${rel}`, component: 'skills', reason: RETIRED_ORCHESTRATION_REASON, deprecatedSince: '2026-11-18', backup: true }));
 
 // The instruction sections once carried a number (`80-git.md`): the renamed
 // files arrive through the `instructions` component, the numbered copies leave
 // here, each saved to `.backups/` first because a project may have kept a merge
 // in one (`updater.protected_paths`).
-export const DEPRECATED_FILES: DeprecatedFile[] = [...RETIRED_COMMAND_WRAPPERS, ...RETIRED_SKILL_FILES, ...RETIRED_SECTION_FILES];
+export const DEPRECATED_FILES: DeprecatedFile[] = [...RETIRED_COMMAND_WRAPPERS, ...RETIRED_SKILL_FILES, ...RETIRED_ORCHESTRATION_FILES, ...RETIRED_SECTION_FILES];
 
 export const COMPONENTS: Component[] = [
   // `skills` stays its own component (not folded into `agent-compatibility` as
@@ -374,6 +377,7 @@ export const COMPONENTS: Component[] = [
   { name: 'orca-config', type: 'file-list', paths: ['.'], files: ORCA_CONFIG_FILES, bootstrapOnly: true },
   { name: 'oxlint-config', type: 'file-list', paths: ['.'], files: OXLINT_CONFIG_FILES, bootstrapOnly: true },
   { name: 'playwright-cli-config', type: 'file-list', paths: ['.playwright'], files: PLAYWRIGHT_CLI_CONFIG_FILES, bootstrapOnly: true },
+  { name: 'edd-workflows', type: 'file-list', paths: ['.github/workflows'], files: EDD_WORKFLOW_FILES, bootstrapOnly: true },
 ];
 
 // --- BOILERPLATE-ONLY FILES (cli/lib/boilerplate-only.ts) ---
@@ -1000,7 +1004,15 @@ export function makeAgentCompatibilityHook(
     sink.step(deferSkillsAlias
       ? 'Revisando superficies de los harnesses (el alias .claude/skills espera al commit de la migración)…'
       : 'Regenerando superficies de los harnesses (alias .claude/skills)…');
-    const repair = repairAgentSurfaces(root, { deferSkillsAlias });
+    let repair: ReturnType<typeof repairAgentSurfaces>;
+    try { repair = repairAgentSurfaces(root, { deferSkillsAlias }); }
+    catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const check = checkAgentCompatibility(root);
+      runFacts.compat = { ...check, ok: false, errors: [message, ...check.errors] };
+      sink.step(`El alias .claude/skills no se pudo reparar: ${message.split('\n')[0]}`);
+      return;
+    }
     runFacts.compat = repair.check;
     runFacts.aliasDeferred = repair.aliasDeferred;
     runFacts.shadowingCommandsMoved = repair.shadowingCommandsMoved;
@@ -1313,6 +1325,19 @@ function makeYamlBackfillHook(
 
 // --- HOOK COMPOSITION ---
 
+export function eddWorkflowsDelivered(summary: Pick<RunSummary, 'applied'>): string[] {
+  const wanted = new Set(EDD_WORKFLOW_FILES.map(f => `.github/workflows/${f}`));
+  return summary.applied.map(a => a.entry.path).filter(p => wanted.has(p));
+}
+
+function makeEddWorkflowsHook(sink: ReportSink): (summary: RunSummary) => Promise<void> {
+  return async (summary: RunSummary): Promise<void> => {
+    for (const p of eddWorkflowsDelivered(summary)) {
+      sink.step(`EDD: delivered ${p} because it was missing; bun sync never overwrites it once it exists.`);
+    }
+  };
+}
+
 /** Run several afterApply hooks in sequence (each isolated; one failure warns, never aborts). */
 function composeHooks(
   sink: ReportSink,
@@ -1424,7 +1449,7 @@ const PROTECTED_WATCHLIST: ProtectedWatchEntry[] = [
   // The reporter and the two helpers that carry project wiring. Their pure
   // neighbours sync through `tests-utils`; these get a drift row with the hunks.
   { path: 'tests/KataReporter.ts', reason: 'the project\'s reporter: merge upstream\'s outcome records (reports/test-outcomes.json, the run id shared with atc_results.json), without which the board never shows an automated result' },
-  { path: 'tests/utils/decorators.ts', reason: 'the @atc decorator adapted per project: merge upstream\'s AtcResult.playwrightTestId and the runtime test.skip() as SKIP' },
+  { path: 'tests/utils/decorators.ts', reason: 'the @atc decorator adapted per project: merge upstream\'s credential masking of step arguments, AtcResult.playwrightTestId and the runtime test.skip() as SKIP' },
   { path: 'tests/utils/jiraSync.ts', reason: 'the project\'s TMS write-back: merge upstream\'s Xray body built through the synced tests/utils/xrayResults.ts and its key check before authenticating' },
   // Since the api-login split the generic CLI lives in `scripts/lib/api-login-core.ts`
   // (plainly synced) and the project's auth flow in `scripts/api-login.project.ts`
@@ -1728,10 +1753,16 @@ function makeParityHook(sink: ReportSink, priorLockSha: string, dryRun: boolean,
     }
 
     const lock = readLock(cwd);
-    const heldBack: HeldBackComponent[] = summary.componentsHeldBack.map(component => ({
-      component,
-      lockCommit: lock.perComponentCommit[component] ?? null,
-    }));
+    const heldBack: HeldBackComponent[] = summary.componentsHeldBack.map((component) => {
+      const skippedHere = summary.skipped.filter(e => e.component === component);
+      return {
+        component,
+        lockCommit: lock.perComponentCommit[component] ?? null,
+        deletions: skippedHere.filter(e => e.classification === 'deleted-upstream').map(e => e.path),
+        skipped: skippedHere.filter(e => e.classification !== 'deleted-upstream').map(e => e.path),
+        failed: summary.failed.filter(f => f.entry.component === component).map(f => f.entry.path),
+      };
+    });
     // Archived skills nudge once too: this run's (the migration result, also
     // handed to the re-exec child) plus any archive entry never reported.
     const archivedSkillsDir = path.join(cwd, MIGRATION_BACKUP_DIR, 'skills');
@@ -1783,6 +1814,7 @@ function makeParityHook(sink: ReportSink, priorLockSha: string, dryRun: boolean,
       doctrineDebt: runFacts.doctrineDebt,
       doctrineFile: DOCTRINE_FILE,
       instructionRows: runFacts.instructionRows,
+      keptDeletions: (summary.keptDeletions ?? []).map(k => ({ path: k.path, reason: k.reason })),
       localEdits: (summary.localEditsOverwritten ?? []).map(edit => ({
         ...edit,
         backupPath: summary.backupDir ? path.join(summary.backupDir, edit.path) : null,
@@ -2468,6 +2500,7 @@ async function main(): Promise<void> {
             // the sync must already resolve skills through `.claude/skills`.
             makeAgentCompatibilityHook(sink),
             makeKataManifestHook(sink),
+            makeEddWorkflowsHook(sink),
             // Before the compat check reads settings.json? No: after. This merge
             // only ADDS allow and deny entries, which no compatibility contract
             // asserts on (the hook groups, which one does, merged first).
@@ -2572,8 +2605,17 @@ async function updateCommunitySkills(sink: ReportSink, parsed: ParsedArgs, lang:
   try {
     const { PROJECT_LEVEL_SKILLS, USER_LEVEL_SKILLS } = await import('./install.ts');
     sink.step(lang === 'en' ? 'Community skills: checking for updates' : 'Skills de la comunidad: buscando actualizaciones');
+    let declined: string[] = [];
+    try {
+      const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.template', 'installer.state.json'), 'utf8')) as { skills?: Record<string, string> };
+      declined = Object.entries(raw.skills ?? {}).filter(([, v]) => v === 'declined').map(([k]) => k.replace(/^community:global:/, ''));
+    }
+    catch {
+      declined = [];
+    }
     await runSkillsUpdate({
       cwd: process.cwd(),
+      declined,
       global: USER_LEVEL_SKILLS,
       project: PROJECT_LEVEL_SKILLS,
       dryRun: parsed.dryRun,
