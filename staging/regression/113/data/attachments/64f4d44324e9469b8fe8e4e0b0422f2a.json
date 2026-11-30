@@ -1,0 +1,16 @@
+{
+  "title": "QA Auto BK-667 ATC chained by the tests row",
+  "module_id": "176a935e-1d0f-4a2b-8aef-3dd85a2c607a",
+  "user_story_id": "1a5c0502-db8a-4b4e-9a3c-1e3dfa339c1f",
+  "acceptance_criterion_ids": [
+    "e0a6f56c-0e63-46bf-ad95-252ac9f5a59b"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the request",
+      "expected": "It is accepted"
+    }
+  ]
+}
