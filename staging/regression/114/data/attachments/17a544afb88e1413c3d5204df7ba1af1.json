@@ -1,0 +1,55 @@
+{
+  "run": {
+    "id": "0e8a5447-a5ae-4bc5-bbea-61e4dac70e58",
+    "atcs": [
+      {
+        "id": "32415f49-3a1c-41e5-a25a-efc7a1a144e3",
+        "steps": [
+          {
+            "id": "d432e635-4d77-4467-bc4b-dd83251e9ea6",
+            "note": null,
+            "status": "pending",
+            "content": "Send the request",
+            "expected": "It is accepted",
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "ebf0fbf7-0111-4e86-8910-416fa437dd68",
+            "executed_at": null,
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "53daa432-e288-473e-8939-8682281feea4",
+        "status": "pending",
+        "position": 1,
+        "atc_title": "QA Auto BK-667 ATC of the runs row"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "running",
+    "test_id": "f0767c38-7572-45ef-b6fe-2e8258e3c425",
+    "version": 1,
+    "replayed": false,
+    "atc_count": 1,
+    "module_id": "1adb7abb-8b1d-4e26-9945-19d22b7cf21b",
+    "created_at": "2026-12-01T13:36:33.580609+00:00",
+    "project_id": "7a4f9a1c-f7a5-4f1b-8154-01e6d4b8a89e",
+    "started_at": "2026-12-01T13:36:33.580609+00:00",
+    "step_count": 1,
+    "test_title": "QA Auto BK-667 test of the runs row",
+    "updated_at": "2026-12-01T13:36:33.580609+00:00",
+    "finished_at": null,
+    "module_name": "Idempotency",
+    "abort_reason": null,
+    "pipeline_url": null,
+    "workspace_id": "3ca9a75f-5e7c-46aa-902c-5fa0892cf418",
+    "evidence_urls": [],
+    "executor_mode": "human",
+    "executor_name": "qa-automation",
+    "pipeline_name": null,
+    "environment_id": "3b3d972c-534f-4e87-ba9c-130e17cc8635",
+    "environment_name": "staging",
+    "executor_user_id": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7"
+  }
+}
