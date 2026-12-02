@@ -1,0 +1,6 @@
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/modules/2960fb0f-b1aa-43b4-9211-7f9651c6c92c/user-stories
+✅ [BK-1698] replayCreateWithSameKey - PASS (1181ms)
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/atcs/search
+✅ [BK-1698] replayCreateWithSameKey - PASS (1264ms)

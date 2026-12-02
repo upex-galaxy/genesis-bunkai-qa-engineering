@@ -1,0 +1,38 @@
+{
+  "test": {
+    "id": "e6391745-febf-438e-b195-b1318eb4b974",
+    "atcs": [
+      {
+        "id": "b4ab605e-e200-4aae-a714-a4e33dc1a1ef",
+        "slug": "export/atc-91efba56",
+        "layer": "API",
+        "steps": [
+          {
+            "id": "efae8484-cf97-4637-bc0e-97581ca510f6",
+            "content": "Line one\nLine two with \"quotes\" and a {brace}",
+            "expected": "Expected\nmultiline",
+            "position": 1,
+            "input_data": null
+          }
+        ],
+        "title": "QA Auto multiline ATC",
+        "status": "running",
+        "step_id": "3eb69dd4-21e4-483d-bded-a944629081ee",
+        "position": 1,
+        "assertions": [],
+        "archived_at": null
+      }
+    ],
+    "tags": [],
+    "plans": [],
+    "title": "QA Auto export test\nwith newline in title",
+    "version": 1,
+    "atc_count": 1,
+    "run_count": 2,
+    "created_at": "2026-12-02T23:53:08.966179+00:00",
+    "updated_at": "2026-12-02T23:53:08.966179+00:00",
+    "archived_at": null,
+    "archived_by": null,
+    "workspace_id": "dfa5cccc-e1ab-4d5a-b6c3-66e356f8e3f9"
+  }
+}
