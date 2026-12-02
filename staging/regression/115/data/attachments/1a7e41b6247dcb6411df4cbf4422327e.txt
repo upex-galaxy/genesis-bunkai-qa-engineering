@@ -1,0 +1,7 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me/active-workspace
+---- API OK: 202 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/5bf59b24-1025-4a7c-a51a-4f97aed347a3/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/5bf59b24-1025-4a7c-a51a-4f97aed347a3/data-export
+✅ [BK-996] downloadReadyArchive - PASS (2560ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/5bf59b24-1025-4a7c-a51a-4f97aed347a3/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/5bf59b24-1025-4a7c-a51a-4f97aed347a3

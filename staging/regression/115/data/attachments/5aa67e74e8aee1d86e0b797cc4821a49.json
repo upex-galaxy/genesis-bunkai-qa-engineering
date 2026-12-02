@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc16-gzw52rhz",
+  "module_id": "54b46df5-a392-418c-9176-6b379c7f68af",
+  "user_story_id": "5c2dbbaa-bce6-4cb0-b979-dbe18c9e6cd6",
+  "acceptance_criterion_ids": [
+    "76680b18-e6ed-4fe2-8313-2b24047ec6d3"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}
