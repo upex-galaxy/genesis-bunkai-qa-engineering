@@ -1,0 +1,4 @@
+✅ [BK-1714] completeOnboardingCreatingFirstWorkspace - PASS (1896ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/4ea0af75-a231-448d-9bed-2c06ebc7928c
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/4ea0af75-a231-448d-9bed-2c06ebc7928c

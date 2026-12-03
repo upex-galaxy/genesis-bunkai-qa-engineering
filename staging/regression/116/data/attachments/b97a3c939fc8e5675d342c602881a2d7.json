@@ -1,0 +1,12 @@
+{
+  "acceptance_criterion": {
+    "id": "472c72c7-d31a-40b6-96ca-ab6285f0b0c8",
+    "title": "A retry never writes twice",
+    "position": 1,
+    "created_at": "2026-12-03T23:13:23.805777+00:00",
+    "archived_at": null,
+    "description": null,
+    "user_story_id": "a76d5819-b27a-4878-939b-2fe70e72d884",
+    "archive_batch_id": null
+  }
+}
