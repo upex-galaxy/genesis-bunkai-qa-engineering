@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-mfr50v",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "7736411c-6a8b-48b1-97a7-fb59831a15ee",
+  "expires_in_days": 1
+}
