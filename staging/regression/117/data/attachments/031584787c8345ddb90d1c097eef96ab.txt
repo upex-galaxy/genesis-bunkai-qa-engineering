@@ -1,0 +1,14 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf/invites
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/invites/accept
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me/active-workspace
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tokens
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf
+✅ [BK-922] rejectDeleteByNonOwner - PASS (1582ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf/membership
+---- API OK: 204 - https://staging-upexbunkai.vercel.app/api/v1/tokens/a6397bd8-9b64-4dc2-882a-3c1dabd3e459
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9eae5fa6-007b-4481-b2af-6fb13705dfaf

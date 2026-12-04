@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "idempotency_key_required",
+    "message": "Missing idempotency-key header.",
+    "request_id": "d3f3d330-2bc2-4791-9aec-a24461da0719"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "bug": {
+    "id": "045a6bd1-ecf5-4252-9587-fdcd243a12cf",
+    "title": "QA Auto BK-512 standalone bug",
+    "atc_id": null,
+    "module": {
+      "id": "358adbfe-a7de-4496-9662-64ed956683f4",
+      "name": "Export",
+      "path": "export",
+      "archived_at": null
+    },
+    "origin": null,
+    "run_id": null,
+    "status": "open",
+    "severity": "P3",
+    "module_id": "358adbfe-a7de-4496-9662-64ed956683f4",
+    "created_at": "2026-12-04T12:27:50.819131+00:00",
+    "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "project_id": "d67784cb-d55e-43f7-a4f3-f188a2a274cc",
+    "updated_at": "2026-12-04T12:27:50.819131+00:00",
+    "description": null,
+    "run_step_id": null,
+    "workspace_id": "f8e0780a-7ddb-46db-95f4-3a3e74733cca",
+    "evidence_urls": [],
+    "content_version": 1,
+    "assignee_user_id": null,
+    "steps_to_reproduce": "",
+    "evidence_attachments": []
+  }
+}

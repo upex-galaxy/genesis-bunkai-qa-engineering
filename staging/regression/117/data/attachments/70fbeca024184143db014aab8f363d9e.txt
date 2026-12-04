@@ -1,0 +1,8 @@
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+✅ [BK-1700] createNewRecordAfterKeyExpired - PASS (2423ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/90ebdc01-557b-4a80-8739-1cceda835332
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/90ebdc01-557b-4a80-8739-1cceda835332
