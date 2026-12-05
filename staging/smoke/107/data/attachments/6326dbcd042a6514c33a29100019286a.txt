@@ -1,0 +1,11 @@
+✅ [BK-1690] refuseCreateWithoutKey - PASS (599ms)
+---- API NOK: 400 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+✅ [BK-1690] refuseCreateWithoutKey - PASS (849ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/22aa6c96-6195-490e-a27c-74138f7dc310
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/22aa6c96-6195-490e-a27c-74138f7dc310
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/bd55b602-d317-4408-a2ef-8b79954185ef
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/bd55b602-d317-4408-a2ef-8b79954185ef
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
