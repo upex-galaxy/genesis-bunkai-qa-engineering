@@ -1,0 +1,30 @@
+{
+  "bug": {
+    "id": "f679ec97-39b2-4ddd-8c12-4098890eb14a",
+    "title": "qa-auto-bk667-tc16-wy275ltc",
+    "atc_id": null,
+    "module": {
+      "id": "c9bee33a-5742-4f48-bc02-85ac9fd1600a",
+      "name": "Idempotency",
+      "path": "idempotency",
+      "archived_at": null
+    },
+    "origin": null,
+    "run_id": null,
+    "status": "open",
+    "severity": "P3",
+    "module_id": "c9bee33a-5742-4f48-bc02-85ac9fd1600a",
+    "created_at": "2026-12-05T05:37:32.405543+00:00",
+    "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "project_id": "32398c12-996d-45d4-960c-1ab7ef09f50c",
+    "updated_at": "2026-12-05T05:37:32.405543+00:00",
+    "description": null,
+    "run_step_id": null,
+    "workspace_id": "ace64231-f15a-4ca8-9224-04775242b8a9",
+    "evidence_urls": [],
+    "content_version": 1,
+    "assignee_user_id": null,
+    "steps_to_reproduce": "",
+    "evidence_attachments": []
+  }
+}
