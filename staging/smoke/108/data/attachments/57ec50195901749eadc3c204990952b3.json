@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc16-gumvlsns",
+  "module_id": "6f1985f1-8c43-4b0e-a4f4-e87c97bbf7a7",
+  "user_story_id": "5102f81a-951b-4d99-9ff5-0027f22faf10",
+  "acceptance_criterion_ids": [
+    "84e48084-e7c1-4a5b-a51d-e16bb16735d6"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}

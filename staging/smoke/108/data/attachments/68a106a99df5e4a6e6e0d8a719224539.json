@@ -1,0 +1,13 @@
+{
+  "id": "893ac47e-85a5-472f-932d-1097edc212b5",
+  "token": "***",
+  "name": "qa-auto-bk508-velke3",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "3fc76baa-9b09-4693-be11-56be383f6960",
+  "expires_at": "2026-12-07T09:54:18.33+00:00",
+  "created_at": "2026-12-06T09:54:18.338101+00:00",
+  "warning": "Store this token now — it cannot be retrieved later."
+}

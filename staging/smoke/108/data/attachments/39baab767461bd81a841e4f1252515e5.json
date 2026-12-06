@@ -1,0 +1,19 @@
+{
+  "atc": {
+    "id": "def6adcb-5e08-4d09-a8f2-f97ba9808382",
+    "slug": "export/atc-ed5e10a0",
+    "tags": [],
+    "layer": "API",
+    "title": "QA Auto multiline ATC",
+    "status": "running",
+    "version": 1,
+    "priority": null,
+    "module_id": "4e6f0427-78a8-4fc9-947b-65a4f34a5bc4",
+    "technique": null,
+    "created_at": "2026-12-06T09:54:11.353195+00:00",
+    "project_id": "f4ccef18-5f89-4595-9f8e-3ed2e97810c2",
+    "updated_at": "2026-12-06T09:54:11.353195+00:00",
+    "archived_at": null,
+    "user_story_id": "cf6acba0-7fe3-47fd-b222-acada3798ccb"
+  }
+}
