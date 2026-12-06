@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "47510b95-6d76-4a01-ba9b-634321eedb0d",
+    "steps": [
+      {
+        "atc_id": "c24af870-1ac8-4f29-a6e4-f1967ca130a2",
+        "position": 1
+      }
+    ],
+    "title": "QA Auto BK-667 test of the runs row",
+    "created_at": "2026-12-06T05:17:45.619888+00:00",
+    "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "workspace_id": "77d36e59-3239-4d7c-bfdc-7d8bf639c4ef"
+  }
+}

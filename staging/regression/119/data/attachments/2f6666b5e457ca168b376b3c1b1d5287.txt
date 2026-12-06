@@ -1,0 +1,16 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/77d36e59-3239-4d7c-bfdc-7d8bf639c4ef/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/ed6019d5-9b01-4258-ae8a-b96e621d0dc5/modules
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/modules/909fbb62-ef49-431c-8c08-a59ea7cfa219/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/ff082ab8-2a4b-409c-b367-1c5c0de3b2ae/acceptance-criteria
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/ed6019d5-9b01-4258-ae8a-b96e621d0dc5/environments
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API NOK: 400 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API NOK: 400 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/tests
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/atcs/f77c2a27-0ef9-4bed-a493-fbbb51e1f0b4/usage
+✅ [BK-1718] verifyEarlierAdopterContractUnchanged - PASS (1758ms)
