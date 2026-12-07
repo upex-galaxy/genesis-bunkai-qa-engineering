@@ -1,0 +1,5 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me/active-workspace
+✅ [BK-926] verifyConfirmGatedByExactName - PASS (1091ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/f67a2fc8-de81-41a2-80f6-ae5eebc57081/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/f67a2fc8-de81-41a2-80f6-ae5eebc57081

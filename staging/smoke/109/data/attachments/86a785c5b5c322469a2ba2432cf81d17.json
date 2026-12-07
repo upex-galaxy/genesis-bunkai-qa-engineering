@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-pdfldw",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "81cabd80-85ce-49d5-be54-5910f2fea971",
+  "expires_in_days": 1
+}
