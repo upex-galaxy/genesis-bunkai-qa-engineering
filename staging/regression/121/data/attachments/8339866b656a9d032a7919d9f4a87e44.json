@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "40b98b89-a2ba-4c10-af0b-ac304cf77a99",
+    "slug": "idempotency/atc-faa74213",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "17282707-a9f4-41a7-b464-ec548b1ca5eb",
+        "content": "Send the create request",
+        "expected": "The record is created once",
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "qa-auto-bk667-tc16-noxtawiq",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "09e28bca-b787-4cd9-9d18-7e35842ba713",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-08T09:22:30.204378+00:00",
+    "project_id": "30e2d908-a307-42ec-a931-b41e43093151",
+    "updated_at": "2026-12-08T09:22:30.204378+00:00",
+    "archived_at": null,
+    "user_story_id": "3523c667-98cd-4af1-8081-2be8802a2ef3",
+    "acceptance_criterion_ids": [
+      "a24cb33f-b911-4d70-b592-c2aee367de42"
+    ]
+  }
+}

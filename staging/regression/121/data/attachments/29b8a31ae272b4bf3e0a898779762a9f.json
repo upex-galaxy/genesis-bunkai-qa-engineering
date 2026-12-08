@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc16-noxtawiq",
+  "module_id": "09e28bca-b787-4cd9-9d18-7e35842ba713",
+  "user_story_id": "3523c667-98cd-4af1-8081-2be8802a2ef3",
+  "acceptance_criterion_ids": [
+    "a24cb33f-b911-4d70-b592-c2aee367de42"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}
