@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-scukbi",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "c0c21b53-bfc5-4b7b-a71b-a8af9e5ada2c",
+  "expires_in_days": 1
+}
