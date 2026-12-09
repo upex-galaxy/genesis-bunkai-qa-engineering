@@ -1,0 +1,16 @@
+{
+  "title": "QA Auto multiline ATC",
+  "module_id": "4a5e4f5b-8030-44c7-a8ae-ad2900d8f572",
+  "user_story_id": "bf328123-376f-4c11-9a13-539f707c2f42",
+  "acceptance_criterion_ids": [
+    "5f29e57f-0202-4f00-9787-87f63294bade"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Line one\nLine two with \"quotes\" and a {brace}",
+      "expected": "Expected\nmultiline"
+    }
+  ]
+}
