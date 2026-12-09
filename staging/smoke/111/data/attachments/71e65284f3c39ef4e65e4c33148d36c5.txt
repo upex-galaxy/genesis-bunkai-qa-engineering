@@ -1,0 +1,9 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+✅ [BK-1705] refuseKeyReuseUnderAnotherParent - PASS (1846ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/a1ec4f68-16cb-43f0-be0a-c24854684ba0
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/a1ec4f68-16cb-43f0-be0a-c24854684ba0
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/f39c3e59-4ba4-43ad-a10d-21dbf02ce8bc
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/f39c3e59-4ba4-43ad-a10d-21dbf02ce8bc
