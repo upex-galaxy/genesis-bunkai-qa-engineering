@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc9-mesa6dig",
+  "module_id": "6175ae39-e512-4985-9e39-37ca557a209e",
+  "user_story_id": "a1b433be-b8e6-41b9-a46d-bba1f89c5d20",
+  "acceptance_criterion_ids": [
+    "db77ae57-a6e4-43e0-992e-61b9ef35c841"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}

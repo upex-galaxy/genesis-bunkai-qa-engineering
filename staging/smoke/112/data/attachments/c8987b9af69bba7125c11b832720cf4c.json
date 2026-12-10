@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "f3723d53-7259-4426-983f-63032c69ca19",
+    "slug": "idempotency/atc-ae801b94",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "767468c7-ab61-4270-b4df-a27318a7419f",
+        "content": "Send the create request",
+        "expected": "The record is created once",
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "qa-auto-bk667-tc9-mesa6dig",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "6175ae39-e512-4985-9e39-37ca557a209e",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-10T16:23:05.231849+00:00",
+    "project_id": "ced13bb3-ba4a-4fd0-b385-d6760798b9e1",
+    "updated_at": "2026-12-10T16:23:05.231849+00:00",
+    "archived_at": null,
+    "user_story_id": "a1b433be-b8e6-41b9-a46d-bba1f89c5d20",
+    "acceptance_criterion_ids": [
+      "db77ae57-a6e4-43e0-992e-61b9ef35c841"
+    ]
+  }
+}
