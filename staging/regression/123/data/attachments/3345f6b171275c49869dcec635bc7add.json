@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "d8e9c911-309d-442b-bdf8-23d6d086cf9d",
+    "steps": [
+      {
+        "atc_id": "8a2c0ab1-46e7-4985-8264-dac166f07d97",
+        "position": 1
+      }
+    ],
+    "title": "QA Auto export test\nwith newline in title",
+    "created_at": "2026-12-10T12:31:19.174378+00:00",
+    "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "workspace_id": "0cf44457-f7fd-4c6c-8a09-2ef39bc48780"
+  }
+}

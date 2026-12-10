@@ -1,0 +1,5 @@
+---- API OK: 204 - https://staging-upexbunkai.vercel.app/api/v1/tokens/fb612b49-622a-4031-9ce6-009ed7b6dd9f
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me/active-workspace
+✅ [BK-946] deleteOnlyWorkspaceLandingOnOnboarding - PASS (2445ms)
+---- API NOK: 404 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/afbdb3cf-bea8-43d3-b7c0-0d9ab7daa0ce
