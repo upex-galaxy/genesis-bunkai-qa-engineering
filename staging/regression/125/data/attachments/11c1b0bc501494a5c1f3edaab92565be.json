@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc9-s32nb3jx",
+  "module_id": "432b56f5-50fa-46f4-a67f-e722e7b8d2fd",
+  "user_story_id": "aa0e88c2-fcbe-4685-9e29-c31392f67743",
+  "acceptance_criterion_ids": [
+    "1ad2b2f3-8de2-47f3-beb2-33b72b42ce5f"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}
