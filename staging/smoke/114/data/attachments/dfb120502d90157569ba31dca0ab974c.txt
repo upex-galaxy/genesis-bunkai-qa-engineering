@@ -1,0 +1,5 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me/active-workspace
+✅ [BK-994] openDataExportSectionAsOwner - PASS (1980ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/0eb1d433-d5d1-447d-a51f-d6b908627ec0/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/0eb1d433-d5d1-447d-a51f-d6b908627ec0
