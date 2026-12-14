@@ -1,0 +1,21 @@
+{
+  "kpis": {
+    "ac_bound": 1,
+    "ac_total": 1,
+    "ac_executed": 0,
+    "modules_total": 1,
+    "modules_fully_covered": 0
+  },
+  "modules": [
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "8a88b094-6220-42db-9a15-4df8d2dbdd27",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Export",
+      "ac_uncovered": 0
+    }
+  ],
+  "no_coverage": []
+}

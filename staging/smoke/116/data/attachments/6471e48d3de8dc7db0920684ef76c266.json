@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "conflict",
+    "message": "Idempotency-Key reused with a different request payload.",
+    "request_id": "044f646f-5807-440d-ba6c-2f7905c495ea"
+  }
+}
