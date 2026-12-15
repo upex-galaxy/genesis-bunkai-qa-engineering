@@ -1,0 +1,30 @@
+{
+  "bug": {
+    "id": "e98bf6ad-4ef5-46af-8a0c-ee3deda185d2",
+    "title": "qa-auto-bk667-tc12-fmngfxll",
+    "atc_id": null,
+    "module": {
+      "id": "0c278d29-46f4-4e57-8dc8-a4b3ea8e2414",
+      "name": "Idempotency",
+      "path": "idempotency",
+      "archived_at": null
+    },
+    "origin": null,
+    "run_id": null,
+    "status": "open",
+    "severity": "P3",
+    "module_id": "0c278d29-46f4-4e57-8dc8-a4b3ea8e2414",
+    "created_at": "2026-12-15T21:12:47.201618+00:00",
+    "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "project_id": "6c7990cb-6c52-41ae-aa93-96d5c2093c3c",
+    "updated_at": "2026-12-15T21:12:47.201618+00:00",
+    "description": null,
+    "run_step_id": null,
+    "workspace_id": "d669d7d4-f8f4-468f-b186-df9cb4ffbbdf",
+    "evidence_urls": [],
+    "content_version": 1,
+    "assignee_user_id": null,
+    "steps_to_reproduce": "",
+    "evidence_attachments": []
+  }
+}
