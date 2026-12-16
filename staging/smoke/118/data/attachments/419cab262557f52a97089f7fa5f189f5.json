@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "Environment not found.",
+    "details": {
+      "reason": "not_found"
+    },
+    "request_id": "ac85712b-b614-4f65-9a2b-3ee8f3016cfe"
+  }
+}
