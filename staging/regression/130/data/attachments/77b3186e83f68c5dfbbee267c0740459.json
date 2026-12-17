@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc11-puisk3lt",
+  "module_id": "30969ec5-d8a9-4a79-9460-9e61ed7c9cd4",
+  "user_story_id": "044a611c-65d0-4d13-b915-cddae80ab0a4",
+  "acceptance_criterion_ids": [
+    "c4b70e74-50e5-431a-a5f8-1dddffa6fabc"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}
