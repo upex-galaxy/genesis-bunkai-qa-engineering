@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "ab340d9c-987a-47a0-aed7-1f6ce6ddb9aa",
+    "slug": "idempotency/atc-c1eb5b78",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "78d37bb2-112b-4944-96c0-324339a06193",
+        "content": "Send the request",
+        "expected": "It is accepted",
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "QA Auto BK-667 ATC chained by the tests row",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "ec8e64aa-fc11-4b58-832d-561adbba8e34",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-18T03:46:44.627146+00:00",
+    "project_id": "6df7d13e-cbf4-4825-a7e0-c0faaeb25567",
+    "updated_at": "2026-12-18T03:46:44.627146+00:00",
+    "archived_at": null,
+    "user_story_id": "759953a1-efbf-431a-82b8-33a3c5e18698",
+    "acceptance_criterion_ids": [
+      "bcf89928-93df-47d8-939d-4200c66b8f16"
+    ]
+  }
+}
