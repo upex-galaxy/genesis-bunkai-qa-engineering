@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "This workspace was deleted.",
+    "details": {
+      "reason": "workspace_deleted"
+    },
+    "request_id": "7f0e1cd4-b689-4a2a-ac58-22b9f0b34d53"
+  }
+}

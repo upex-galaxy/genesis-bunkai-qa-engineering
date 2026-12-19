@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-sollqp",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "c1c000e4-ac77-4d04-b665-99dfb49022b1",
+  "expires_in_days": 1
+}

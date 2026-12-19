@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "forbidden",
+    "message": "Only the workspace Owner can delete or restore this workspace.",
+    "request_id": "52f5a059-ee08-4d6e-b7f7-d13b48b4b1b6"
+  }
+}
