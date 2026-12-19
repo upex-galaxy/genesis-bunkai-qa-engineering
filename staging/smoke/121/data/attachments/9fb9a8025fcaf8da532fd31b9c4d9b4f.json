@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc16-akikygar",
+  "module_id": "70c36dbf-5b03-4eac-9c65-b22b05cf9b08",
+  "user_story_id": "9bfa445c-7810-4ad3-8fc5-4bb1dc2ed746",
+  "acceptance_criterion_ids": [
+    "c7c5faa8-421c-47c6-8623-29fd33efd8d0"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}
