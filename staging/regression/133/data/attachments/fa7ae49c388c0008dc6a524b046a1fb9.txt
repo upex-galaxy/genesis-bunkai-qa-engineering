@@ -1,0 +1,10 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/bugs
+✅ [BK-1701] refuseKeyReuseWithDifferentPayload - PASS (1191ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/63f5ba4c-d89a-40fc-b558-c2672711b2b7
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/63f5ba4c-d89a-40fc-b558-c2672711b2b7
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/92ba3d48-d776-4a79-b439-740685fc1714
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/92ba3d48-d776-4a79-b439-740685fc1714
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces

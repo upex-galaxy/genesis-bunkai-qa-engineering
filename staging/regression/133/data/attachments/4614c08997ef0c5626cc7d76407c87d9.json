@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "7b745a97-a602-4ec0-93be-1085070a36fa",
+    "slug": "export/atc-705bd45f",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "f7ff9df3-72a1-482c-8588-34ed11e87b73",
+        "content": "Line one\nLine two with \"quotes\" and a {brace}",
+        "expected": "Expected\nmultiline",
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "QA Auto multiline ATC",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "221d742c-a766-4c6c-a56a-35e268b75fe6",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-20T03:12:54.199753+00:00",
+    "project_id": "a1d27d67-db88-492c-ad68-0d84c4970723",
+    "updated_at": "2026-12-20T03:12:54.199753+00:00",
+    "archived_at": null,
+    "user_story_id": "893a22e1-c368-4433-8933-6f6832ef03a7",
+    "acceptance_criterion_ids": [
+      "6806f049-b096-4d49-a683-8631c8048d35"
+    ]
+  }
+}

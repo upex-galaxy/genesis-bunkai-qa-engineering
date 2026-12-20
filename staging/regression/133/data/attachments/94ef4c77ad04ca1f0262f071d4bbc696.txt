@@ -1,0 +1,8 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tokens
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/76303c26-491a-4149-99f5-045440b3cfbf
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/76303c26-491a-4149-99f5-045440b3cfbf
+---- API NOK: 401 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/76303c26-491a-4149-99f5-045440b3cfbf
+---- API NOK: 401 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/76303c26-491a-4149-99f5-045440b3cfbf
+✅ [BK-954] refuseDeletedWorkspacePat - PASS (450ms)
+---- API NOK: 404 - https://staging-upexbunkai.vercel.app/api/v1/tokens/0b0b77f9-900d-4968-8123-5d5a1ae46840
