@@ -1,0 +1,32 @@
+{
+  "atc": {
+    "id": "fd182cae-4427-41cf-b4cc-eb6be71a64a8",
+    "slug": "idempotency/atc-92eb2c34",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "3bcbfd24-a4b4-4e07-997a-f208ebfce539",
+        "content": "Send the create request",
+        "expected": "The record is created once",
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "qa-auto-bk667-tc16-mo95ipy4",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "abf4c705-67f8-4eaf-8bf4-f062ba9533c2",
+    "technique": null,
+    "assertions": [],
+    "created_at": "2026-12-20T07:36:10.213436+00:00",
+    "project_id": "a615b2d7-611d-4f36-a34b-30293f055c9a",
+    "updated_at": "2026-12-20T07:36:10.213436+00:00",
+    "archived_at": null,
+    "user_story_id": "607295fa-d938-4744-9979-a14e314f5dbb",
+    "acceptance_criterion_ids": [
+      "155aed6a-59a1-4da2-b367-579b5a635987"
+    ]
+  }
+}

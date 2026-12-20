@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "id": "f80f4d0e-2734-46c8-a806-058a51f768e8",
+      "title": "qa-auto-bk667-tc16-2uyy5bv0",
+      "atc_id": null,
+      "module": {
+        "id": "abf4c705-67f8-4eaf-8bf4-f062ba9533c2",
+        "name": "Idempotency",
+        "path": "idempotency"
+      },
+      "run_id": null,
+      "status": "open",
+      "severity": "P3",
+      "module_id": "abf4c705-67f8-4eaf-8bf4-f062ba9533c2",
+      "created_at": "2026-12-20T07:36:11.23777+00:00",
+      "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "project_id": "a615b2d7-611d-4f36-a34b-30293f055c9a",
+      "updated_at": "2026-12-20T07:36:11.23777+00:00",
+      "description": null,
+      "run_step_id": null,
+      "workspace_id": "7161b1f0-c384-4166-b4d8-2b1d986c60f9",
+      "evidence_urls": [],
+      "content_version": 1,
+      "assignee_user_id": null,
+      "steps_to_reproduce": "",
+      "assignee": null
+    }
+  ],
+  "aggregates": {
+    "by_status": {
+      "open": 1,
+      "closed": 0,
+      "resolved": 0,
+      "in_progress": 0
+    },
+    "by_severity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 1,
+      "P4": 0
+    }
+  },
+  "next_cursor": null
+}
