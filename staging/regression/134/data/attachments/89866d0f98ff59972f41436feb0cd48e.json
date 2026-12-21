@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "c7e39a87-e713-465b-bba3-aba0acc5c6f1",
+      "entity_type": "workspace",
+      "action": "export.requested",
+      "action_label": "requested a workspace data export",
+      "actor": {
+        "user_id": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+        "email": "test@aeasteaont.resend.app"
+      },
+      "item": {
+        "label": "a workspace",
+        "entity_id": "27f3a15d-923e-4314-aaed-4554562a226a",
+        "href": null
+      },
+      "payload": {},
+      "created_at": "2026-12-21T03:33:37.355876+00:00"
+    }
+  ],
+  "next_cursor": null
+}
