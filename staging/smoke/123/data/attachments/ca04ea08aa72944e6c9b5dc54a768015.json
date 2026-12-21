@@ -1,0 +1,13 @@
+{
+  "id": "39314d87-0f39-47f0-bf2d-b9d7471c29cd",
+  "token": "***",
+  "name": "qa-auto-bk508-ichlup",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "6fa1428c-4949-4e68-bb87-50bbddb5402f",
+  "expires_at": "2026-12-22T08:24:17.795+00:00",
+  "created_at": "2026-12-21T08:24:17.80466+00:00",
+  "warning": "Store this token now — it cannot be retrieved later."
+}

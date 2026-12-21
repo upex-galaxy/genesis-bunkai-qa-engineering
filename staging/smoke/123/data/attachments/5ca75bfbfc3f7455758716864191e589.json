@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-ichlup",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "6fa1428c-4949-4e68-bb87-50bbddb5402f",
+  "expires_in_days": 1
+}

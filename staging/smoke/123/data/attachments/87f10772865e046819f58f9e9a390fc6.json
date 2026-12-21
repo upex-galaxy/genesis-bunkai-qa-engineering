@@ -1,0 +1,13 @@
+{
+  "id": "606ded7c-46cd-4b46-8e12-fe61c8a1c063",
+  "token": "***",
+  "name": "qa-auto-bk508-46ikie",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "3a0dd377-d669-46ba-a72c-c909908652db",
+  "expires_at": "2026-12-22T08:24:14.764+00:00",
+  "created_at": "2026-12-21T08:24:14.771418+00:00",
+  "warning": "Store this token now — it cannot be retrieved later."
+}
