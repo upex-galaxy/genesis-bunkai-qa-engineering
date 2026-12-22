@@ -1,0 +1,71 @@
+{
+  "data": [
+    {
+      "id": "f360383a-2e72-4834-a145-a0e08afc06b7",
+      "title": "qa-auto-bk667-tc11-z7rm7tep",
+      "atc_id": null,
+      "module": {
+        "id": "c7fede40-1bc5-404a-b5d8-e76fe7156edf",
+        "name": "Idempotency",
+        "path": "idempotency"
+      },
+      "run_id": null,
+      "status": "open",
+      "severity": "P3",
+      "module_id": "c7fede40-1bc5-404a-b5d8-e76fe7156edf",
+      "created_at": "2026-12-22T05:06:44.77433+00:00",
+      "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "project_id": "a74c08ca-1099-41b5-8da9-6edc57f38a77",
+      "updated_at": "2026-12-22T05:06:44.77433+00:00",
+      "description": null,
+      "run_step_id": null,
+      "workspace_id": "0cb32c41-ba82-48f7-ad76-8ad5a3d517ab",
+      "evidence_urls": [],
+      "content_version": 1,
+      "assignee_user_id": null,
+      "steps_to_reproduce": "",
+      "assignee": null
+    },
+    {
+      "id": "51e9e1bc-4313-4360-a900-a08070af48ec",
+      "title": "qa-auto-bk667-tc11-z7rm7tep",
+      "atc_id": null,
+      "module": {
+        "id": "c7fede40-1bc5-404a-b5d8-e76fe7156edf",
+        "name": "Idempotency",
+        "path": "idempotency"
+      },
+      "run_id": null,
+      "status": "open",
+      "severity": "P3",
+      "module_id": "c7fede40-1bc5-404a-b5d8-e76fe7156edf",
+      "created_at": "2026-12-22T05:06:43.618844+00:00",
+      "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "project_id": "a74c08ca-1099-41b5-8da9-6edc57f38a77",
+      "updated_at": "2026-12-22T05:06:43.618844+00:00",
+      "description": null,
+      "run_step_id": null,
+      "workspace_id": "0cb32c41-ba82-48f7-ad76-8ad5a3d517ab",
+      "evidence_urls": [],
+      "content_version": 1,
+      "assignee_user_id": null,
+      "steps_to_reproduce": "",
+      "assignee": null
+    }
+  ],
+  "aggregates": {
+    "by_status": {
+      "open": 2,
+      "closed": 0,
+      "resolved": 0,
+      "in_progress": 0
+    },
+    "by_severity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 2,
+      "P4": 0
+    }
+  },
+  "next_cursor": null
+}

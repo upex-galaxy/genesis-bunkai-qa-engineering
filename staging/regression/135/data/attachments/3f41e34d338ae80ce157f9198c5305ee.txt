@@ -1,0 +1,10 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8e4add46-2d5f-4d4f-8723-bd89ff6f0549/invites
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8e4add46-2d5f-4d4f-8723-bd89ff6f0549/invites
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8e4add46-2d5f-4d4f-8723-bd89ff6f0549
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API NOK: 404 - https://staging-upexbunkai.vercel.app/api/v1/invites/accept
+---- API NOK: 404 - https://staging-upexbunkai.vercel.app/api/v1/invites/accept
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+✅ [BK-956] refuseDeletedWorkspaceInvite - PASS (1029ms)
