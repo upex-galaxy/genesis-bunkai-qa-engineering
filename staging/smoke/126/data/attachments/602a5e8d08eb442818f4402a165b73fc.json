@@ -1,0 +1,13 @@
+{
+  "id": "486efcc7-b0e3-4c12-81b6-b86eab3ad3a4",
+  "token": "***",
+  "name": "qa-auto-bk508-cvo80l",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "0a99f868-1fa1-4543-88d7-497fbe32beba",
+  "expires_at": "2026-12-25T08:18:44.33+00:00",
+  "created_at": "2026-12-24T08:18:44.360077+00:00",
+  "warning": "Store this token now — it cannot be retrieved later."
+}
