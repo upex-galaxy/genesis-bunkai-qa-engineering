@@ -1,7 +1,0 @@
-{
-  "error": {
-    "code": "idempotency_key_invalid",
-    "message": "idempotency-key must be 8–128 chars, [a-zA-Z0-9_-].",
-    "request_id": "d4c52184-dcc9-4301-bc4b-4e4dfe3a4eed"
-  }
-}
