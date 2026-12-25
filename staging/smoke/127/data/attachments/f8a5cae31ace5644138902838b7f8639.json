@@ -1,0 +1,26 @@
+{
+  "user_stories": [
+    {
+      "id": "d1f46d93-938c-4676-945e-557558f6e40c",
+      "module_id": "a0fb45d5-f25c-465b-8591-4dd8da2f2688",
+      "project_id": "97fb228f-5965-479a-921f-6065b6e6b4cd",
+      "title": "qa-auto-bk667-tc16-ayhya1nv",
+      "description": null,
+      "external_id": null,
+      "external_url": null,
+      "created_at": "2026-12-25T08:34:54.770092+00:00",
+      "archived_at": null
+    },
+    {
+      "id": "318ae81b-6a58-448e-825f-f7cbc2f82db0",
+      "module_id": "a0fb45d5-f25c-465b-8591-4dd8da2f2688",
+      "project_id": "97fb228f-5965-479a-921f-6065b6e6b4cd",
+      "title": "QA Auto BK-667 parent story",
+      "description": null,
+      "external_id": null,
+      "external_url": null,
+      "created_at": "2026-12-25T08:34:52.6666+00:00",
+      "archived_at": null
+    }
+  ]
+}
