@@ -1,0 +1,11 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/465eab98-cfb1-4b1f-a486-50f634546aee/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/7d8912af-5b8b-472f-8bd9-bd52079b3a13/modules
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/modules/29aa24b7-ad04-4c84-807a-ad457cbffebc/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/d2096930-4ad1-43f5-a30a-1f5e593d3ff6/acceptance-criteria
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/me
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/atcs
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/atcs/search
+✅ [BK-1700] createNewRecordAfterKeyExpired - PASS (2667ms)

@@ -1,0 +1,22 @@
+{
+  "workspaces": [
+    {
+      "id": "ebd2427c-07e2-4843-b4ed-f16bede5d111",
+      "slug": "acme-qa",
+      "name": "Acme QA",
+      "owner_user_id": "08cfcc8e-2b52-433a-be29-bb90eb467a7a",
+      "plan": "community",
+      "created_at": "2026-09-10T20:51:57.831386+00:00",
+      "role": "member"
+    },
+    {
+      "id": "c6da5e73-167f-4a86-8152-cb88a9ed52dc",
+      "slug": "qa-auto-bk508-1798172177320-xkd7lk",
+      "name": "QA Auto BK-508 1798172177320-xkd7lk",
+      "owner_user_id": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "plan": "community",
+      "created_at": "2026-12-25T04:16:17.585159+00:00",
+      "role": "member"
+    }
+  ]
+}
