@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 202 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/e678f374-6bfc-4c39-b56e-ca8506effbf3/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/e678f374-6bfc-4c39-b56e-ca8506effbf3/data-export
+✅ [BK-1018] getExportStatusSuccessfully - PASS (205ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/e678f374-6bfc-4c39-b56e-ca8506effbf3/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/e678f374-6bfc-4c39-b56e-ca8506effbf3

@@ -1,0 +1,16 @@
+{
+  "title": "qa-auto-bk667-tc16-5die5in8",
+  "module_id": "5f4d84f9-2c5b-44fb-bef9-b86fd3f4a5a9",
+  "user_story_id": "aad117e8-b29f-42c9-9cad-88ec45869c9e",
+  "acceptance_criterion_ids": [
+    "d7114c61-009f-4afa-90e5-d47b6c782e9f"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the create request",
+      "expected": "The record is created once"
+    }
+  ]
+}

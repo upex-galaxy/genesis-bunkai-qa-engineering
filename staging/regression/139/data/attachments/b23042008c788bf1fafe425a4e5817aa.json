@@ -1,0 +1,16 @@
+{
+  "title": "QA Auto BK-667 ATC of the runs row",
+  "module_id": "5f2bf18e-5287-4ec1-b755-95d0302fddbe",
+  "user_story_id": "8405a6ab-1718-4d98-8a4e-8d852b8bef29",
+  "acceptance_criterion_ids": [
+    "d4570e4d-59b5-49ae-8db4-5eaf98b79c36"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Send the request",
+      "expected": "It is accepted"
+    }
+  ]
+}

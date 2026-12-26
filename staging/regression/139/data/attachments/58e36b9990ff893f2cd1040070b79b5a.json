@@ -1,0 +1,55 @@
+{
+  "run": {
+    "id": "144f82e5-6392-4ca2-af56-6fd8b931dcfd",
+    "atcs": [
+      {
+        "id": "c0d3b8d9-17c9-4154-8538-4aeae11831f0",
+        "steps": [
+          {
+            "id": "d99d6253-8589-419d-a461-00f62b4ab892",
+            "note": null,
+            "status": "pending",
+            "content": "Line one\nLine two with \"quotes\" and a {brace}",
+            "expected": "Expected\nmultiline",
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "ced42854-745a-4ab9-804b-75455d398cb2",
+            "executed_at": null,
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "5e01d214-2a5a-4c98-9ffb-72770de7ed05",
+        "status": "pending",
+        "position": 1,
+        "atc_title": "QA Auto multiline ATC"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "running",
+    "test_id": "c5518e53-b152-46ac-9aa8-037fca82161b",
+    "version": 1,
+    "replayed": false,
+    "atc_count": 1,
+    "module_id": "92bb65c7-f4de-4590-86e3-cde09b35118f",
+    "created_at": "2026-12-26T04:08:16.883774+00:00",
+    "project_id": "305716b5-c994-4fb2-b0da-ae0c244b0ec3",
+    "started_at": "2026-12-26T04:08:16.883774+00:00",
+    "step_count": 1,
+    "test_title": "QA Auto export test\nwith newline in title",
+    "updated_at": "2026-12-26T04:08:16.883774+00:00",
+    "finished_at": null,
+    "module_name": "Export",
+    "abort_reason": null,
+    "pipeline_url": null,
+    "workspace_id": "1cd4929d-b6e1-4e37-9c76-c63b7c2fab6f",
+    "evidence_urls": [],
+    "executor_mode": "human",
+    "executor_name": null,
+    "pipeline_name": null,
+    "environment_id": "32c09c1c-8925-4e19-9d0d-4262adf778b8",
+    "environment_name": "staging",
+    "executor_user_id": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7"
+  }
+}
