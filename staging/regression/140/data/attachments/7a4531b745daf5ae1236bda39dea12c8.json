@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-bruyuf",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "7306f0b0-8598-4924-a051-9dafe7e6425e",
+  "expires_in_days": 1
+}

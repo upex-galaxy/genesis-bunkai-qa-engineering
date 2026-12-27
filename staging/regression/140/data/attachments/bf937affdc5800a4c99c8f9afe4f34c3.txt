@@ -1,0 +1,9 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/1dd14ae1-a284-4be1-ae51-29e338b56b94/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/001224cc-ad9d-4c93-a24f-c7a7b9b624c7/modules
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/modules/e14c33c2-bc2d-400c-9f53-e6a2f406d782/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/10e20dd0-a3e9-4a2b-a6de-fed7fc9fcafd/acceptance-criteria
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+✅ [BK-1698] replayCreateWithSameKey - PASS (1022ms)

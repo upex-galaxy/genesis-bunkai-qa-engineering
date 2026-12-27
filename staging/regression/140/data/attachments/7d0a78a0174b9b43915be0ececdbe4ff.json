@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "id": "68f345a2-8ae4-4e49-baa4-946897f28754",
+      "title": "qa-auto-bk667-tc11-xzggmoay",
+      "atc_id": null,
+      "module": {
+        "id": "318835ac-4ed7-4a85-a709-1b0e93d7e37d",
+        "name": "Idempotency",
+        "path": "idempotency"
+      },
+      "run_id": null,
+      "status": "open",
+      "severity": "P3",
+      "module_id": "318835ac-4ed7-4a85-a709-1b0e93d7e37d",
+      "created_at": "2026-12-27T03:50:06.832476+00:00",
+      "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "project_id": "e707ea76-be1b-4681-8d9b-683d2c0a6767",
+      "updated_at": "2026-12-27T03:50:06.832476+00:00",
+      "archived_at": null,
+      "archived_by": null,
+      "description": null,
+      "run_step_id": null,
+      "workspace_id": "cb8fb2a5-64bb-49de-ae70-91ef9d7437e5",
+      "evidence_urls": [],
+      "content_version": 1,
+      "assignee_user_id": null,
+      "steps_to_reproduce": "",
+      "assignee": null
+    },
+    {
+      "id": "9c762eba-5c5b-49eb-b025-2d81bcd007e2",
+      "title": "qa-auto-bk667-tc11-xzggmoay",
+      "atc_id": null,
+      "module": {
+        "id": "318835ac-4ed7-4a85-a709-1b0e93d7e37d",
+        "name": "Idempotency",
+        "path": "idempotency"
+      },
+      "run_id": null,
+      "status": "open",
+      "severity": "P3",
+      "module_id": "318835ac-4ed7-4a85-a709-1b0e93d7e37d",
+      "created_at": "2026-12-27T03:50:05.301676+00:00",
+      "created_by": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+      "project_id": "e707ea76-be1b-4681-8d9b-683d2c0a6767",
+      "updated_at": "2026-12-27T03:50:05.301676+00:00",
+      "archived_at": null,
+      "archived_by": null,
+      "description": null,
+      "run_step_id": null,
+      "workspace_id": "cb8fb2a5-64bb-49de-ae70-91ef9d7437e5",
+      "evidence_urls": [],
+      "content_version": 1,
+      "assignee_user_id": null,
+      "steps_to_reproduce": "",
+      "assignee": null
+    }
+  ],
+  "aggregates": {
+    "by_status": {
+      "open": 2,
+      "closed": 0,
+      "resolved": 0,
+      "in_progress": 0
+    },
+    "by_severity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 2,
+      "P4": 0
+    }
+  },
+  "next_cursor": null
+}

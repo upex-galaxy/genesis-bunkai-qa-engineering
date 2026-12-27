@@ -1,0 +1,20 @@
+{
+  "user": {
+    "id": "99c6af46-fc27-4635-9d5d-15bf7869fa19",
+    "email": "qa-auto-bk667-1798343634378-1lypn3@aeasteaont.resend.app",
+    "display_name": null
+  },
+  "workspaces": [
+    {
+      "id": "15c1eec4-9f7b-4a3e-8f44-44d17277e6cc",
+      "slug": "qa-auto-bk667-tc25-uhcqdnj6",
+      "name": "QA Auto BK-667 qa-auto-bk667-tc25-uhcqdnj6",
+      "plan": "community",
+      "owner_user_id": "99c6af46-fc27-4635-9d5d-15bf7869fa19",
+      "created_at": "2026-12-27T03:54:01.596305+00:00"
+    }
+  ],
+  "active_workspace_id": "15c1eec4-9f7b-4a3e-8f44-44d17277e6cc",
+  "active_workspace_role": "owner",
+  "auth": "***"
+}
