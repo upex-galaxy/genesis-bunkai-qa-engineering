@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "57578fca-6c41-45c9-b086-ecad484f66aa",
+      "status": "running",
+      "test_id": "efff8ef3-1075-406b-b1cc-9abf03392ef0",
+      "project_id": "e7b5214f-6b87-42ee-90e9-a6f8b238b911",
+      "started_at": "2026-12-28T04:15:14.498164+00:00",
+      "test_title": "QA Auto BK-667 test of the runs row",
+      "finished_at": null,
+      "failed_steps": 0,
+      "passed_steps": 0,
+      "project_name": "QA Auto BK-667 parent project",
+      "project_slug": "qa-auto-bk-667-parent-project",
+      "blocked_steps": 0,
+      "executor_mode": "human",
+      "environment_name": "staging"
+    }
+  ],
+  "next_cursor": null,
+  "workspace_run_count": 1
+}
