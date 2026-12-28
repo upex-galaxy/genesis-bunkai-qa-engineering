@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "not_found",
+    "message": "Project not found.",
+    "details": {
+      "reason": "not_found"
+    },
+    "request_id": "6ec38151-b72e-4cff-9be6-1cd4b60f9402"
+  }
+}
