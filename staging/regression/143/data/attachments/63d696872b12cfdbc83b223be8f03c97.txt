@@ -1,0 +1,13 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 202 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/tokens
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714
+---- API NOK: 403 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export/download
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+✅ [BK-1004] rejectPatOnExportEndpoint - PASS (673ms)
+---- API OK: 204 - https://staging-upexbunkai.vercel.app/api/v1/tokens/404173c4-6fe1-4c3c-8d38-61831e8abb78
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714/data-export
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/8f295fb7-b9b8-4810-a365-d60c0aabc714
