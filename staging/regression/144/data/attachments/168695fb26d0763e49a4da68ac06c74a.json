@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-mt18kg",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "3f7f0ac8-bc6f-4e7a-bc56-51db4bbe7f78",
+  "expires_in_days": 1
+}
