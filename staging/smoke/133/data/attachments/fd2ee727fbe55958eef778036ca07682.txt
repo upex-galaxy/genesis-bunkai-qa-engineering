@@ -1,0 +1,15 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/7254b2ee-a8d0-40dd-99b8-98cc2a801450/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/d6742ebc-f8f7-457d-a569-b4b1ebfc60b3/modules
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/modules/86fb3d37-b5bd-4e00-9192-1d0560b311c8/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/40955733-0a6c-4106-baf8-569c10c67a6b/acceptance-criteria
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9ffd23d6-3471-4486-a147-bf9d703343d1/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/125291dd-5032-4a2a-9a2b-fcca5f79d889/modules
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/modules/2fbc3f6a-75a1-417a-a862-b171f738ea31/user-stories
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/user-stories/88b3ce80-4603-4852-9d31-c4b3bf82e5eb/acceptance-criteria
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/7254b2ee-a8d0-40dd-99b8-98cc2a801450/projects
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9ffd23d6-3471-4486-a147-bf9d703343d1/projects
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/9ffd23d6-3471-4486-a147-bf9d703343d1/projects
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/7254b2ee-a8d0-40dd-99b8-98cc2a801450/projects
+✅ [BK-1705] refuseKeyReuseUnderAnotherParent - PASS (891ms)
