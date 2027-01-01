@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "1a4e8b67-0e8c-454d-b1ad-b36ca4f96ed7",
+    "email": "test@aeasteaont.resend.app"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1798782952,
+    "token_type": "***"
+  },
+  "pat": {
+    "token": "***",
+    "id": "0d5cfb67-607b-4125-a7ab-3a1b0cf2a572",
+    "name": "qa-automation-reauth",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": "2027-01-02T04:55:52.938+00:00"
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}
