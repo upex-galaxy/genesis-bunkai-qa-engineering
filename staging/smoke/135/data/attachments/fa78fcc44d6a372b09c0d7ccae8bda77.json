@@ -1,0 +1,9 @@
+{
+  "name": "qa-auto-bk508-fufnms",
+  "scopes": [
+    "atc:read",
+    "workspace:admin"
+  ],
+  "workspace_id": "24bdc941-1e1e-4169-ae94-d0b329b3b65d",
+  "expires_in_days": 1
+}
